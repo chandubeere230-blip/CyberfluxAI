@@ -1,0 +1,18 @@
+# Version control & Python caches
+.git/
+.pytest_cache/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.venv/
+venv/
+.env
+
+# Large documents & generated paper/thesis figures not needed in container
+*.docx
+paper_assets/
+thesis_assets/
+
+# Transient local SQLite audit logs & raw UNSW CSVs (trained model joblib is kept)
+data/*.db
+data/unsw_nb15/

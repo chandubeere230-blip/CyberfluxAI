@@ -1,0 +1,20 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+.env.local
+
+# Transient runtime SQLite audit logs
+data/*.db
+*.db-journal
+
+# OS & editor junk
+.DS_Store
+Thumbs.db

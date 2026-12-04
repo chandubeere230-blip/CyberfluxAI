@@ -1,0 +1,50 @@
+# CyberFluxAI Governance & Policy-Based Response Controls
+protected_assets:
+  internal_cidrs:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+  critical_hosts:
+    - "dc-01"
+    - "db-primary-01"
+  protected_users:
+    - "root"
+    - "system"
+
+rules:
+  create_ticket:
+    risk_level: "Low"
+    require_approval: false
+    description: "Create SIEM/SOAR incident case ticket for analyst triage"
+
+  enrich_ioc:
+    risk_level: "Low"
+    require_approval: false
+    description: "Query threat intelligence reputation for extracted IOCs"
+
+  block_ip:
+    risk_level: "Medium"
+    require_approval: true
+    block_internal_targets: true
+    description: "Add perimeter firewall deny rule for malicious external IP"
+
+  disable_user:
+    risk_level: "High"
+    require_approval: true
+    description: "Revoke active SSO/SSH sessions and temporarily disable compromised user account"
+
+  isolate_host:
+    risk_level: "Critical"
+    require_approval: true
+    description: "Network-quarantine compromised endpoint via EDR"
+
+  patch_or_waf_rule:
+    risk_level: "High"
+    require_approval: true
+    description: "Deploy virtual WAF patch / mitigation rule for exploited CVE"
+
+  wipe_host:
+    risk_level: "Critical"
+    require_approval: true
+    forbidden: true
+    description: "Destructive host wipe is forbidden via automated SOAR pipelines"

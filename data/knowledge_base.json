@@ -1,0 +1,119 @@
+[
+  {
+    "chunk_id": "MITRE-T1110",
+    "title": "MITRE ATT&CK T1110 - Brute Force",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1110",
+    "tactic": "Credential Access",
+    "content": "Adversaries may use brute force techniques to gain access to accounts when passwords are unknown or password hashes are obtained. Repeated failed SSH or RDP authentication attempts followed by a successful login from the same external IP indicate credential compromise. Immediate containment includes blocking the attacking external IP at the perimeter, revoking active sessions for the targeted account, forcing password/SSH key rotation, and enabling MFA."
+  },
+  {
+    "chunk_id": "MITRE-T1078",
+    "title": "MITRE ATT&CK T1078 - Valid Accounts",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1078",
+    "tactic": "Initial Access / Persistence",
+    "content": "Adversaries may obtain and abuse credentials of existing accounts such as service accounts (e.g., svc_deploy) as a means of gaining Initial Access, Persistence, or Privilege Escalation. Anomalous logins outside business hours or from Tor/VPN exit nodes require disabling the compromised service account, rotating secrets, and auditing post-login process execution."
+  },
+  {
+    "chunk_id": "MITRE-T1059",
+    "title": "MITRE ATT&CK T1059.004 - Unix Shell & Remote Payload Execution",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1059.004",
+    "tactic": "Execution",
+    "content": "Adversaries may abuse Unix shell commands (such as curl or wget piped to bash) to download and execute malicious payloads in memory or on disk. When remote script execution is followed by credential dumping tools like Mimikatz, isolate the host immediately, preserve volatile memory and bash history, and inspect child processes."
+  },
+  {
+    "chunk_id": "MITRE-T1003",
+    "title": "MITRE ATT&CK T1003 - OS Credential Dumping",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1003",
+    "tactic": "Credential Access",
+    "content": "Adversaries may attempt to dump credentials from OS memory or credential stores using tools such as Mimikatz or LSASS/PAM extraction. Mitigation requires immediate endpoint isolation, enterprise-wide credential invalidation for affected accounts, and forensic triage for lateral movement."
+  },
+  {
+    "chunk_id": "MITRE-T1071",
+    "title": "MITRE ATT&CK T1071.001 - Application Layer Protocol (C2 Beaconing)",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1071.001",
+    "tactic": "Command and Control",
+    "content": "Adversaries may communicate using OSI application layer protocols such as HTTPS on non-standard ports (e.g., 8443) to blend in with normal traffic. Periodic beaconing combined with large outbound byte transfers indicates active Command and Control (Cobalt Strike or custom implants) and potential exfiltration (T1041). Block C2 destination IP/domain and quarantine the source host."
+  },
+  {
+    "chunk_id": "MITRE-T1190",
+    "title": "MITRE ATT&CK T1190 - Exploit Public-Facing Application",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1190",
+    "tactic": "Initial Access",
+    "content": "Adversaries may attempt to exploit a weakness in an Internet-facing host or application such as Apache Log4j2 JNDI injection. Obfuscated payloads like ${${lower:j}ndi:rmi://...} can bypass naive WAF signatures and trigger remote class loading. Verify HTTP 200 responses carefully, deploy virtual WAF patches, restrict outbound LDAP/RMI egress, and upgrade vulnerable libraries."
+  },
+  {
+    "chunk_id": "CVE-2021-44228",
+    "title": "CISA KEV / NVD CVE-2021-44228 (Apache Log4j2 Log4Shell RCE)",
+    "source": "NVD / CISA KEV Catalog",
+    "category": "CVE_KEV",
+    "technique_id": "T1190",
+    "tactic": "Initial Access / Execution",
+    "content": "CVE-2021-44228 (CVSS 10.0 Critical): Apache Log4j2 2.0-beta9 through 2.14.1 JNDI features used in configuration, log messages, and parameters do not protect against attacker-controlled LDAP/RMI endpoints, allowing unauthenticated Remote Code Execution (RCE). Remediation: Upgrade to Log4j 2.17.1+, set log4j2.formatMsgNoLookups=true (for >=2.10), block outbound LDAP(389/1389) and RMI(1099) traffic, and add WAF inspection for obfuscated ${jndi:...} patterns."
+  },
+  {
+    "chunk_id": "NIST-800-61-CONTAINMENT",
+    "title": "NIST SP 800-61 Playbook - Containment, Eradication & Recovery",
+    "source": "NIST Special Publication 800-61 Rev. 2/3",
+    "category": "NIST_800_61",
+    "technique_id": null,
+    "tactic": "Incident Response",
+    "content": "Under NIST SP 800-61, containment strategies must balance business continuity against threat propagation while preserving forensic evidence. Short-term containment includes blocking malicious external IPs at perimeter firewalls, disabling compromised user credentials, and isolating infected hosts onto a quarantine VLAN rather than powering them off or wiping disks prematurely. Every containment action must be authorized by policy, logged with actor identity, and paired with a tested rollback plan."
+  },
+  {
+    "chunk_id": "NIST-800-61-TRIAGE",
+    "title": "NIST SP 800-61 Playbook - Detection & Analysis Evidence Standards",
+    "source": "NIST Special Publication 800-61 Rev. 2/3",
+    "category": "NIST_800_61",
+    "technique_id": null,
+    "tactic": "Detection & Analysis",
+    "content": "Analysts should correlate events across authentication logs, EDR process telemetry, and network/IDS sensors to establish an attack timeline. Prioritize incidents by functional impact, information impact (e.g., outbound data transfer or credential theft), and recoverability effort. Document exact log identifiers, extracted IOCs, and confidence levels to justify escalation."
+  },
+  {
+    "chunk_id": "SIGMA-LNX-CURL-BASH",
+    "title": "Sigma Rule - Suspicious Curl/Wget Pipe to Shell Execution",
+    "source": "SigmaHQ Detection Rules",
+    "category": "SIGMA",
+    "technique_id": "T1059.004",
+    "tactic": "Execution",
+    "content": "Detects process creation events invoking curl or wget piped directly into bash/sh (e.g., 'curl -fsSL ... | bash'), commonly used by post-exploitation frameworks to stage payloads without touching disk. Recommended triage: capture process tree, check outbound destination IP reputation, and inspect parent SSH/service session."
+  },
+  {
+    "chunk_id": "SIGMA-WAF-JNDI",
+    "title": "Sigma Rule - Log4Shell JNDI Obfuscated Exploit Attempt",
+    "source": "SigmaHQ Detection Rules",
+    "category": "SIGMA",
+    "technique_id": "T1190",
+    "tactic": "Initial Access",
+    "content": "Detects HTTP headers or query strings containing '${jndi:' or obfuscated variants ('${lower:', '${upper:', 'ldap://', 'rmi://') targeting Java web applications. If status code is 200 (allowed) rather than 403 (blocked), escalate immediately to Critical and verify outbound LDAP/RMI connections from the target server."
+  },
+  {
+    "chunk_id": "MITRE-T1498",
+    "title": "MITRE ATT&CK T1498 - Network Denial of Service (DoS)",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1498",
+    "tactic": "Impact",
+    "content": "Adversaries may perform Network Denial of Service attacks (such as volumetric floods or SYN/protocol exhaustion) to degrade or block availability of targeted services. Indicators include abnormal packet rates, asymmetric source/destination byte ratios, and anomalous TTL/state distributions. Mitigate via rate limiting, SYN cookies, and upstream traffic scrubbing."
+  },
+  {
+    "chunk_id": "MITRE-T1595",
+    "title": "MITRE ATT&CK T1595 - Active Scanning & Reconnaissance",
+    "source": "MITRE ATT&CK Enterprise v15",
+    "category": "MITRE_ATTACK",
+    "technique_id": "T1595",
+    "tactic": "Reconnaissance",
+    "content": "Adversaries may execute active reconnaissance scans to probe exposed ports, services, and vulnerabilities prior to exploitation. High connection counts to distinct destination ports/services (ct_dst_sport_ltm, ct_srv_dst) with short durations signal automated scanning or fuzzing. Apply IPS signatures and block persistent scanner sources."
+  }
+]

@@ -1,0 +1,33 @@
+project:
+  name: CyberFluxAI
+  version: "1.0.0"
+
+models:
+  ner_model: "cisco-ai/SecureBERT2.0-NER"
+  classifier_model: "cisco-ai/SecureBERT2.0-base"
+  bi_encoder_model: "cisco-ai/SecureBERT2.0-biencoder"
+  fallback_bi_encoder: "BAAI/bge-large-en-v1.5"
+  cross_encoder_model: "cisco-ai/SecureBERT2.0-cross_encoder"
+  llm_model: "fdtn-ai/Foundation-Sec-8B-Instruct"
+  llm_reasoning_model: "fdtn-ai/Foundation-Sec-8B-Reasoning"
+  llm_fallback_model: "segolilylabs/Lily-Cybersecurity-7B-v0.2"
+  # Modes: "auto" (uses HF Inference API if HF_TOKEN set, else local if GPU/enabled, else grounded synthesizer),
+  #        "hf_api", "local_hf", "grounded_synthesizer"
+  llm_backend: "auto"
+  enable_local_hf_encoders: false
+  enable_hf_api: true
+
+detection:
+  anomaly_threshold: 0.55
+  correlation_window_minutes: 30
+  max_events_per_incident: 25
+
+rag:
+  top_k_retrieve: 15
+  top_k_rerank: 5
+  knowledge_base_path: "data/knowledge_base.json"
+
+governance:
+  policies_path: "data/policies.yaml"
+  audit_db_path: "data/audit_log.db"
+  allow_auto_execute_low_risk: true
