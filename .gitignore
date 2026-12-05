@@ -15,6 +15,9 @@ env/
 data/*.db
 *.db-journal
 
+# Generated Word documents (kept locally, excluded from repository)
+*.docx
+
 # OS & editor junk
 .DS_Store
 Thumbs.db
